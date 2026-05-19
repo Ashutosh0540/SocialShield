@@ -29,4 +29,10 @@ class PredictPipeline:
             transformed_text
         )[0]
 
-        return prediction
+        probability = self.model.predict_proba(
+            transformed_text
+        )[0]
+
+        confidence = max(probability)
+
+        return prediction, confidence

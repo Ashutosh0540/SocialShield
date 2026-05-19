@@ -26,10 +26,13 @@ def predict_news(request: NewsRequest):
 
     pipeline = PredictPipeline()
 
-    prediction = pipeline.predict(request.text)
+    prediction, confidence = pipeline.predict(
+        request.text
+    )
 
     label = "Real News" if prediction == 1 else "Fake News"
 
     return {
-        "prediction": label
+        "prediction": label,
+        "confidence": round(confidence * 100, 2)
     }
