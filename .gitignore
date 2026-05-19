@@ -1,8 +1,9 @@
 data/
 models/
 mlruns/
-artifacts/
 logs/
+artifacts/
 venv/
 __pycache__/
 *.pyc
+.env
